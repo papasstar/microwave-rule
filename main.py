@@ -1,11 +1,12 @@
-import os
+"""Write the polite office-microwave rule to the entry file."""
+from pathlib import Path
 
-LINE = "Please cover your lunch, dear colleague—the ceiling has tasted everyone's soup and would like to retire."
-
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+RULE = (
+    "Please cover your lunch, dear colleague—the ceiling has tasted "
+    "everyone's soup and would like to retire."
+)
 
 if __name__ == "__main__":
-    main()
+    outfile = Path("/output/entry.txt")
+    outfile.parent.mkdir(parents=True, exist_ok=True)
+    outfile.write_text(RULE, encoding="utf-8")
